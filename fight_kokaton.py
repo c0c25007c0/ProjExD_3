@@ -163,8 +163,6 @@ class Score:
         screen.blit(self.img, self.rct)
 
 
-
-
 def main():
     pg.display.set_caption("たたかえ！こうかとん")
     screen = pg.display.set_mode((WIDTH, HEIGHT))    
@@ -175,9 +173,8 @@ def main():
     beam = None  # ゲーム初期化時にはビームは存在しない
     clock = pg.time.Clock()
     tmr = 0
-
+    
     score = Score()
-
 
     while True:
         for event in pg.event.get():
@@ -188,7 +185,18 @@ def main():
                 beam = Beam(bird)            
         screen.blit(bg_img, [0, 0])
 
-        for bomb in bombs:
+        # for bomb in bombs:
+        #     if bird.rct.colliderect(bomb.rct):
+        #         # ゲームオーバー時に，こうかとん画像を切り替え，1秒間表示させる
+        #         bird.change_img(8, screen)
+        #         fonto = pg.font.Font(None, 80)
+        #         txt = fonto.render("Game Over", True, (255, 0, 0))
+        #         screen.blit(txt, [WIDTH//2-150, HEIGHT//2])
+        #         pg.display.update()
+        #         time.sleep(1)
+        #         return
+
+        for i, bomb in enumerate(bombs):
             if bird.rct.colliderect(bomb.rct):
                 # ゲームオーバー時に，こうかとん画像を切り替え，1秒間表示させる
                 bird.change_img(8, screen)
@@ -198,8 +206,6 @@ def main():
                 pg.display.update()
                 time.sleep(1)
                 return
-
-        for i, bomb in enumerate(bombs):
             if beam is not None:
                 if beam.rct.colliderect(bomb.rct):
                     beam = None
