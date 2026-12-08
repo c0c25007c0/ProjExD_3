@@ -172,6 +172,10 @@ def main():
     bird = Bird((300, 200))
     # bomb = Bomb((255, 0, 0), 10)
     bombs = [Bomb((255, 0, 0), 10) for _ in range(NUM_OF_BOMBS)]
+    
+    beams = []
+
+
     beam = None  # ゲーム初期化時にはビームは存在しない
     clock = pg.time.Clock()
     tmr = 0
@@ -199,25 +203,31 @@ def main():
                 time.sleep(1)
                 return
 
-        for i, bomb in enumerate(bombs):
-            if beam is not None:
-                if beam.rct.colliderect(bomb.rct):
-                    beam = None
-                    bombs[i] = None
-                    bird.change_img(6, screen)
+        for i, beam in enumerate(beams):
+            if beam is None:
+                pass
+                #continue
 
-                    score.score += 1
+            for j, bomb in enumerate(bombs):
+                if bomb is not None:
+                    if beam.rct.colliderect(bomb.rct):
+                        # 衝突したビームと爆弾をNoneにする
+                        beams[i] = None
+                        bombs[j] = None
 
-                    pg.display.update()
+                        bird.change_img(6, screen)
+                        score.score += 1
+                        pg.display.update()
+                        break
 
 
         bombs = [bomb for bomb in bombs if bomb is not None]
+        beams = [beam for beam in beams if beam is not None]
 
         key_lst = pg.key.get_pressed()
         bird.update(key_lst, screen)
         if beam is not None:
             beam.update(screen)   
-        for bomb in bombs:
             bomb.update(screen)
 
         score.update(screen)
